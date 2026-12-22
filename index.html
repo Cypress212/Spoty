@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="kmap.css?v=29">
+  <link rel="stylesheet" href="kmap.css?v=30">
   <link rel="canonical" href="https://cypress212.github.io/Spoty/">
   <script type="application/ld+json">
   {
@@ -59,6 +59,7 @@
       <button class="nav-link" data-tab="shows" type="button">Shows</button>
       <button class="nav-link" data-tab="epk" type="button">EPK</button>
       <button class="nav-link" data-tab="archive" type="button">Vault</button>
+      <button class="nav-link" id="openBioBtn" type="button">Bio</button>
       <button class="nav-link" data-tab="contact" type="button">Contact</button>
     </nav>
 
@@ -118,6 +119,9 @@
       </section>
 
       <section class="section">
+
+        <div class="section-head" style="margin-top:34px;"><h2>Beats &amp; Licensing</h2></div>
+        <div class="beats-grid" id="beatsGrid"></div>
         <div class="section-head"><h2>Merch &amp; Drops</h2></div>
         <div class="merch-grid" id="merchGrid"></div>
       </section>
@@ -141,6 +145,7 @@
       <div class="two-col">
         <div class="glass-card">
           <h3>Short Bio</h3>
+          <div class="epk-portrait-row"><img class="epk-portrait" src="https://cdn.vwaza.live/profiles/uploads/F0gu3OvEiCmFLNNnZwg53nnNioiijglC6vw63RsBMzhScMjcgjklsrW16lEIrRay.webp" alt="Cypress Siah press photo"><div><div class="epk-portrait-name">CYPRESS SIAH</div><div class="epk-portrait-loc">Lilongwe, Malawi · Trap · Afro · Hip-Hop</div></div></div>
           <p id="shortBioText">CYPRESS SIAH is an artist, songwriter, and producer from Lilongwe, Malawi — blending Trap, Afro, and pure vibes. Following 2024's "Power From The Block" and "Midnight Drive," 2025 single "Paranoia" marks a darker, atmospheric chapter crafted for late-night headphones and live stages.</p>
           <h3 style="margin-top:22px;">Full Bio</h3>
           <p id="longBioText">Emerging from underground studio sessions, CYPRESS SIAH writes, produces, and engineers records built around nocturnal synths, crisp percussion, and honest storytelling. Available for live performances, collaborations, mixing/mastering, and licensing.</p>
@@ -344,7 +349,7 @@
 
   <audio id="audioEngine" crossorigin="anonymous" preload="metadata"></audio>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=29" defer></script>
+  <script src="app.js?v=30" defer></script>
 
   <!-- Apple Music Floating Mini-Player Dock -->
   <div class="apple-mini-dock" id="appleMiniDock" role="region" aria-label="Now Playing">
@@ -401,6 +406,26 @@
         <button class="apple-pill-btn" id="appleSheetNotes" type="button">Lyrics &amp; Notes</button>
         <button class="apple-pill-btn" id="appleSheetShare" type="button">Share</button>
       </div>
+    </div>
+  </div>
+
+
+  <!-- v30: Link-in-Bio Mode (?bio=1) -->
+  <div class="bio-overlay" id="bioOverlay" aria-hidden="true" role="dialog" aria-label="Link in Bio">
+    <div class="bio-card">
+      <button class="bio-close" id="closeBioBtn" type="button" aria-label="Close bio card">×</button>
+      <img class="bio-avatar" src="https://cdn.vwaza.live/profiles/uploads/F0gu3OvEiCmFLNNnZwg53nnNioiijglC6vw63RsBMzhScMjcgjklsrW16lEIrRay.webp" alt="Cypress Siah artist photo">
+      <h2 class="bio-name">CYPRESS SIAH</h2>
+      <p class="bio-sub">Artist · Songwriter · Producer · Lilongwe, Malawi</p>
+      <div class="bio-links">
+        <a class="bio-btn bio-btn-accent" href="https://audiomack.com/Cypress211" target="_blank" rel="noopener noreferrer">Stream on Audiomack (@Cypress211) ↗</a>
+        <a class="bio-btn" href="https://music.vwaza.com/artist/cypress-siah" target="_blank" rel="noopener noreferrer">Vwaza Music · Classic &amp; MY WAY ↗</a>
+        <a class="bio-btn" href="https://www.malawi-music.com/producer/cypress-siah-9927" target="_blank" rel="noopener noreferrer">Malawi Music · Producer Profile ↗</a>
+        <a class="bio-btn" href="https://www.youtube.com/@cypress_siah" target="_blank" rel="noopener noreferrer">YouTube (@cypress_siah) ↗</a>
+        <button class="bio-btn" id="bioBookBtn" type="button">Beats, Mixing &amp; Bookings</button>
+        <button class="bio-btn bio-btn-ghost" id="bioCopyBtn" type="button">Copy Bio Link (?bio=1)</button>
+      </div>
+      <button class="bio-back" id="bioFullBtn" type="button">← Open Full Portfolio</button>
     </div>
   </div>
 

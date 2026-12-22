@@ -792,7 +792,7 @@
 
   // PWA Service Worker + Install Prompt
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=29').catch(() => {}));
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=30').catch(() => {}));
   }
   let deferredPrompt = null;
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; $('installAppBtn').hidden = false; });
@@ -884,6 +884,114 @@
     autoPlayNext = !autoPlayNext;
     lsSet('cs_autoplay', autoPlayNext);
     syncAutoplayUI();
+
+  // ---- v30: Instant Track Search & Platform Filters + Beats Grid + Link-in-Bio ----
+  (function initV30Features() {
+    // A. Search + Platform Filter bar injected cleanly right above #trackList
+    const tl = $('trackList');
+    if (tl && tl.parentNode && !$('trackSearchBar')) {
+      const bar = document.createElement('div');
+      bar.id = 'trackSearchBar';
+      bar.className = 'track-filter-bar';
+      bar.innerHTML = `
+        <input class="track-search-input" id="trackSearchInput" type="search" placeholder="Search tracks, features, producers..." aria-label="Search tracks">
+        <div class="track-pill-row" id="trackPlatPills">
+          <button type="button" class="pill active" data-plat="all">All</button>
+          <button type="button" class="pill" data-plat="Audiomack">Audiomack</button>
+          <button type="button" class="pill" data-plat="Vwaza Music">Vwaza</button>
+          <button type="button" class="pill" data-plat="Malawi Music">Prod.</button>
+          <button type="button" class="pill" data-plat="liked">♥ Liked</button>
+        </div>
+      `;
+      tl.parentNode.insertBefore(bar, tl);
+
+      let q = '', plat = 'all';
+      function applyTrackFilter() {
+        const likedSet = typeof getLikes === 'function' ? getLikes() : new Set();
+        const rows = tl.querySelectorAll('.track-row');
+        if (!rows || !rows.length) return;
+        rows.forEach((row) => {
+          const idx = Number(row.dataset.index);
+          const t = TRACKS[idx];
+          if (!t) return;
+          const hay = `${t.title} ${t.artist} ${t.bpm} ${t.key} ${t.platform || ''}`.toLowerCase();
+          const matchQ = !q || hay.includes(q);
+          const matchP = plat === 'all' || (plat === 'liked' ? likedSet.has(t.id) : (t.platform === plat));
+          row.style.display = (matchQ && matchP) ? '' : 'none';
+        });
+      }
+      const inp = $('trackSearchInput');
+      if (inp) inp.addEventListener('input', () => { q = inp.value.trim().toLowerCase(); applyTrackFilter(); });
+      const pills = $('trackPlatPills');
+      if (pills) {
+        pills.addEventListener('click', (e) => {
+          const b = e.target.closest ? e.target.closest('button[data-plat]') : null;
+          if (!b) return;
+          plat = b.dataset.plat;
+          pills.querySelectorAll('.pill').forEach((p) => p.classList.toggle('active', p === b));
+          applyTrackFilter();
+        });
+      }
+    }
+
+    // B. Beats & Licensing showcase grid
+    const bg = $('beatsGrid');
+    if (bg) {
+      const tiers = [
+        { name: 'MP3 Lease', price: 'From $25', desc: 'Tagged/untagged MP3 · up to 50k streams' },
+        { name: 'WAV Lease', price: 'From $45', desc: 'Studio-quality WAV · up to 250k streams' },
+        { name: 'Unlimited / Stems', price: 'From $120', desc: 'Full tracked-out stems · commercial rights' },
+        { name: 'Mixing & Mastering', price: 'From $40', desc: 'Clean vocal chain & radio-ready master' }
+      ];
+      bg.textContent = '';
+      tiers.forEach((tier) => {
+        const card = document.createElement('div');
+        card.className = 'beat-tier-card';
+        card.innerHTML = `<div class="beat-tier-top"><strong>${tier.name}</strong><span class="beat-tier-price">${tier.price}</span></div><p class="beat-tier-desc">${tier.desc}</p><button type="button" class="apple-pill-btn beat-inquire-btn">Inquire →</button>`;
+        const btn = card.querySelector ? card.querySelector('.beat-inquire-btn') : null;
+        if (btn) btn.addEventListener('click', () => openModal(`${tier.name} (${tier.price})`));
+        bg.appendChild(card);
+      });
+    }
+
+    // C. Link-in-Bio overlay (?bio=1)
+    const bio = $('bioOverlay');
+    function openBio() {
+      if (!bio) return;
+      bio.classList.add('open');
+      bio.setAttribute('aria-hidden', 'false');
+      if (typeof pushOverlay === 'function') pushOverlay('bio');
+    }
+    function closeBio() {
+      if (!bio) return;
+      bio.classList.remove('open');
+      bio.setAttribute('aria-hidden', 'true');
+      if (typeof popOverlay === 'function') popOverlay('bio');
+    }
+    if ($('openBioBtn')) $('openBioBtn').addEventListener('click', openBio);
+    if ($('closeBioBtn')) $('closeBioBtn').addEventListener('click', closeBio);
+    if ($('bioFullBtn')) $('bioFullBtn').addEventListener('click', closeBio);
+    if ($('bioBookBtn')) $('bioBookBtn').addEventListener('click', () => { closeBio(); openModal('Beats, Mixing & Bookings'); });
+    if ($('bioCopyBtn')) $('bioCopyBtn').addEventListener('click', () => {
+      const link = 'https://cypress212.github.io/Spoty/?bio=1';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(() => { if (typeof toast === 'function') toast('Bio link copied!'); }).catch(() => {});
+      }
+    });
+    window.addEventListener('popstate', () => {
+      if (bio && bio.classList.contains('open')) {
+        bio.classList.remove('open');
+        bio.setAttribute('aria-hidden', 'true');
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && bio && bio.classList.contains('open')) closeBio();
+    });
+    try {
+      if (String(window.location.search || '').includes('bio=1')) openBio();
+    } catch (_) {}
+  })();
+
     if (typeof toast === 'function') toast(autoPlayNext ? 'Autoplay next enabled' : 'Autoplay next off');
   }
   if ($('appleAutoplayBtn')) $('appleAutoplayBtn').addEventListener('click', toggleAutoplayNext);
