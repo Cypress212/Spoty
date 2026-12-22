@@ -1,16 +1,11 @@
-const CACHE = 'cypress-siah-v15';
+const CACHE = 'cypress-siah-v16';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './kmap.css?v=15',
-  './app.js?v=15',
+  './kmap.css?v=16',
+  './app.js?v=16',
   './manifest.webmanifest',
-  './icon.png',
-  './assets/art-paranoia.svg',
-  './assets/art-power.svg',
-  './assets/art-midnight.svg',
-  './assets/art-archive.svg',
-  './assets/album-placeholder.svg'
+  './icon.png'
 ];
 
 self.addEventListener('install', (e) => {
@@ -40,7 +35,6 @@ self.addEventListener('fetch', (e) => {
     /\.(html|css|js|webmanifest)(\?.*)?$/i.test(url.pathname + url.search);
 
   if (isCodeOrDoc) {
-    // Network-first so deploys never mix new HTML with old CSS/JS
     e.respondWith(
       fetch(e.request, { cache: 'no-cache' })
         .then((res) => {
@@ -55,7 +49,6 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Cache-first for static images/icons with network fallback + cache update
   e.respondWith(
     caches.match(e.request).then((hit) => {
       if (hit) return hit;
