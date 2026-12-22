@@ -1233,3 +1233,25 @@ body { padding-bottom: calc(156px + env(safe-area-inset-bottom, 0px)) !important
 .apple-mini-range::-webkit-slider-thumb { width: 12px; height: 12px; }
 .apple-mini-range::-moz-range-thumb { width: 12px; height: 12px; }
 .apple-vol-row { gap: 10px; padding: 10px 14px; }
+
+/* v27: Optional Autoplay Next toggle pill */
+.apple-autoplay-btn[aria-pressed="true"] {
+  background: var(--accent, #fa2d48);
+  border-color: var(--accent, #fa2d48);
+  color: #fff;
+}
+.stream-autoplay-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.stream-autoplay-pill[aria-pressed="true"] {
+  background: var(--accent, #fa2d48);
+  border-color: var(--accent, #fa2d48);
+}

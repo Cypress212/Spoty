@@ -141,6 +141,7 @@
   const waveSeed = TRACKS.map((_, i) => Array.from({ length: 56 }, (_, j) => 0.24 + 0.72 * Math.abs(Math.sin((j + i * 4) * 0.33) * Math.cos(j * 0.16 + i))));
 
   let currentIndex = 0, isPlaying = false, isShuffle = false, isRepeat = false;
+  let autoPlayNext = (lsGet('cs_autoplay', true) !== false);
   let usingSim = false, simElapsed = 0, simTimer = null;
   let musicFilter = 'all', archiveShown = 8, archiveQuery = '', selectedRate = RATES[0];
   let fullOpen = false, handlingPop = false;
@@ -419,7 +420,7 @@
     simTimer = setInterval(() => {
       if (!isPlaying) return;
       simElapsed += 1;
-      if (simElapsed >= dur) { if (isRepeat) simElapsed = 0; else { next(); return; } }
+      if (simElapsed >= dur) { if (isRepeat) simElapsed = 0; else if (autoPlayNext) { next(); return; } else { isPlaying = false; simElapsed = dur; syncUI(); return; } }
       $('fsCurrent').textContent = fmt(simElapsed);
       $('fsDuration').textContent = fmt(dur);
     }, 1000);
@@ -529,7 +530,7 @@
     $('fsCurrent').textContent = fmt(audio.currentTime);
     $('fsDuration').textContent = fmt(audio.duration);
   });
-  audio.addEventListener('ended', () => { if (isRepeat) { audio.currentTime = 0; audio.play().catch(() => {}); } else next(); });
+  audio.addEventListener('ended', () => { if (isRepeat) { audio.currentTime = 0; audio.play().catch(() => {}); } else if (autoPlayNext) { next(); } else { isPlaying = false; syncUI(); } });
 
   $('playerPlay').addEventListener('click', toggle);
   $('fsPlayBtn').addEventListener('click', toggle);
@@ -791,7 +792,7 @@
 
   // PWA Service Worker + Install Prompt
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=26').catch(() => {}));
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=27').catch(() => {}));
   }
   let deferredPrompt = null;
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; $('installAppBtn').hidden = false; });
@@ -867,6 +868,43 @@
     sh.classList.add('open');
     sh.setAttribute('aria-hidden', 'false');
     syncAppleDock(TRACKS[currentIndex]);
+
+  // ---- v27: Optional Autoplay Next toggle ----
+  function syncAutoplayUI() {
+    const label = autoPlayNext ? 'Autoplay: On' : 'Autoplay: Off';
+    const b1 = $('appleAutoplayBtn');
+    const b2 = $('streamAutoplayBtn');
+    [b1, b2].forEach((b) => {
+      if (!b) return;
+      b.textContent = label;
+      b.setAttribute('aria-pressed', String(autoPlayNext));
+    });
+  }
+  function toggleAutoplayNext() {
+    autoPlayNext = !autoPlayNext;
+    lsSet('cs_autoplay', autoPlayNext);
+    syncAutoplayUI();
+    if (typeof toast === 'function') toast(autoPlayNext ? 'Autoplay next enabled' : 'Autoplay next off');
+  }
+  if ($('appleAutoplayBtn')) $('appleAutoplayBtn').addEventListener('click', toggleAutoplayNext);
+  // Inject compact toggle into the inline stream card header when created
+  const _origUpdateInline = updateInlineEmbed;
+  updateInlineEmbed = function (t) {
+    _origUpdateInline(t);
+    const head = document.querySelector('#inAppStreamCard .in-app-stream-head');
+    if (head && !$('streamAutoplayBtn')) {
+      const btn = document.createElement('button');
+      btn.id = 'streamAutoplayBtn';
+      btn.type = 'button';
+      btn.className = 'stream-autoplay-pill';
+      btn.title = 'Automatically play the next track when playback ends (native MP3 audio)';
+      btn.addEventListener('click', toggleAutoplayNext);
+      head.appendChild(btn);
+      syncAutoplayUI();
+    }
+  };
+  syncAutoplayUI();
+
 
   // ---- v26: Simple Apple Volume Slider (synced mini + full sheet) ----
   (function initAppleVolume() {
