@@ -483,6 +483,7 @@
     $('playerArtist').textContent = t.artist;
     $('fsArtist').textContent = `${t.artist} · ${t.bpm}`;
     updateInlineEmbed(t);
+    if (typeof syncAppleDock === 'function') syncAppleDock(t);
     $('restorePill').textContent = `▲ ${t.title}`;
     $('playerPlay').innerHTML = $('fsPlayBtn').innerHTML = isPlaying ? PAUSE_SVG : PLAY_SVG;
     $('playerLikeBtn').classList.toggle('active', liked);
@@ -790,7 +791,7 @@
 
   // PWA Service Worker + Install Prompt
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=22').catch(() => {}));
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=23').catch(() => {}));
   }
   let deferredPrompt = null;
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; $('installAppBtn').hidden = false; });
@@ -828,7 +829,100 @@
     }
   }, true);
 
+
+  // ---- v23: Apple Music Floating Mini-Player + Full-Screen Sheet ----
+  function syncAppleDock(t) {
+    if (!t || !$('appleMiniDock')) return;
+    $('appleMiniArt').src = t.art;
+    $('appleMiniTitle').textContent = t.title;
+    $('appleMiniSub').textContent = `${t.artist} · ${t.platform || t.year}`;
+
+    $('appleSheetArt').src = t.art;
+    $('appleSheetTitle').textContent = t.title;
+    $('appleSheetArtist').textContent = `${t.artist} · ${t.platform || t.year}`;
+    $('appleSheetBg').style.backgroundImage = `url("${t.art}")`;
+    $('appleSheetLike').classList.toggle('active', likes.has(t.id));
+
+    const ext = $('appleSheetExt');
+    ext.href = t.url || '#';
+    ext.textContent = `Open on ${t.platform || 'Platform'} ↗`;
+
+    const holder = $('appleSheetPlayer');
+    if (holder && $('appleFullSheet').classList.contains('open')) {
+      if (t.embedUrl) {
+        if (holder.dataset.src !== t.embedUrl) {
+          holder.dataset.src = t.embedUrl;
+          holder.innerHTML = `<iframe src="${t.embedUrl}" scrolling="no" width="100%" height="252" frameborder="0" allow="autoplay; encrypted-media" title="${t.title} on Audiomack"></iframe>`;
+        }
+      } else {
+        holder.dataset.src = '';
+        holder.innerHTML = `<div class="apple-sheet-ext-msg">Tap <strong>Open on ${t.platform || 'Platform'} ↗</strong> below to listen to the full track.</div>`;
+      }
+    }
+  }
+
+  function openAppleSheet() {
+    const sh = $('appleFullSheet');
+    if (!sh) return;
+    sh.classList.add('open');
+    sh.setAttribute('aria-hidden', 'false');
+    syncAppleDock(TRACKS[currentIndex]);
+    if (typeof pushOverlay === 'function') pushOverlay('appleSheet');
+  }
+  function closeAppleSheet() {
+    const sh = $('appleFullSheet');
+    if (!sh) return;
+    sh.classList.remove('open');
+    sh.setAttribute('aria-hidden', 'true');
+    if (typeof popOverlay === 'function') popOverlay('appleSheet');
+  }
+
+  if ($('appleMiniOpen')) $('appleMiniOpen').addEventListener('click', openAppleSheet);
+  if ($('appleMiniExpand')) $('appleMiniExpand').addEventListener('click', (e) => { e.stopPropagation(); openAppleSheet(); });
+  if ($('appleSheetClose')) $('appleSheetClose').addEventListener('click', closeAppleSheet);
+  if ($('appleMiniPrev')) $('appleMiniPrev').addEventListener('click', (e) => {
+    e.stopPropagation();
+    currentIndex = (currentIndex - 1 + TRACKS.length) % TRACKS.length;
+    syncUI(); syncAppleDock(TRACKS[currentIndex]);
+  });
+  if ($('appleMiniNext')) $('appleMiniNext').addEventListener('click', (e) => {
+    e.stopPropagation();
+    currentIndex = (currentIndex + 1) % TRACKS.length;
+    syncUI(); syncAppleDock(TRACKS[currentIndex]);
+  });
+  if ($('appleSheetPrev')) $('appleSheetPrev').addEventListener('click', () => {
+    currentIndex = (currentIndex - 1 + TRACKS.length) % TRACKS.length;
+    syncUI(); syncAppleDock(TRACKS[currentIndex]);
+  });
+  if ($('appleSheetNext')) $('appleSheetNext').addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % TRACKS.length;
+    syncUI(); syncAppleDock(TRACKS[currentIndex]);
+  });
+  if ($('appleSheetLike')) $('appleSheetLike').addEventListener('click', () => {
+    toggleLike(TRACKS[currentIndex].id);
+    syncAppleDock(TRACKS[currentIndex]);
+  });
+  if ($('appleSheetNotes')) $('appleSheetNotes').addEventListener('click', () => {
+    closeAppleSheet();
+    openDrawer(TRACKS[currentIndex]);
+  });
+  if ($('appleSheetShare')) $('appleSheetShare').addEventListener('click', () => shareTrack(TRACKS[currentIndex]));
+
+  // Hook into popstate so mobile Back closes the Apple sheet first
+  window.addEventListener('popstate', () => {
+    if ($('appleFullSheet') && $('appleFullSheet').classList.contains('open')) {
+      $('appleFullSheet').classList.remove('open');
+      $('appleFullSheet').setAttribute('aria-hidden', 'true');
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && $('appleFullSheet') && $('appleFullSheet').classList.contains('open')) {
+      closeAppleSheet();
+    }
+  });
+
   renderMusic(); renderStatic(); renderShows(); renderArchive();
+  syncAppleDock(TRACKS[currentIndex]);
   playAt(0, false);
   setCollapsed(Boolean(lsGet('cs_collapsed', false)), false);
   handleHash();

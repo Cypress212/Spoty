@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="kmap.css?v=22">
+  <link rel="stylesheet" href="kmap.css?v=23">
   <link rel="canonical" href="https://cypress212.github.io/Spoty/">
   <script type="application/ld+json">
   {
@@ -344,6 +344,53 @@
 
   <audio id="audioEngine" crossorigin="anonymous" preload="metadata"></audio>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=22" defer></script>
+  <script src="app.js?v=23" defer></script>
+
+  <!-- Apple Music Floating Mini-Player Dock -->
+  <div class="apple-mini-dock" id="appleMiniDock" role="region" aria-label="Now Playing">
+    <div class="apple-mini-info" id="appleMiniOpen" role="button" tabindex="0" aria-label="Open full player">
+      <img class="apple-mini-art" id="appleMiniArt" src="icon.png" alt="Active track artwork">
+      <div class="apple-mini-text">
+        <div class="apple-mini-title" id="appleMiniTitle">Classic</div>
+        <div class="apple-mini-sub" id="appleMiniSub">CYPRESS SIAH · Vwaza Music</div>
+      </div>
+    </div>
+    <div class="apple-mini-acts">
+      <button class="apple-mini-btn" id="appleMiniPrev" type="button" aria-label="Previous track">‹</button>
+      <button class="apple-mini-btn apple-mini-play" id="appleMiniExpand" type="button" aria-label="Stream or expand player">▶</button>
+      <button class="apple-mini-btn" id="appleMiniNext" type="button" aria-label="Next track">›</button>
+    </div>
+  </div>
+
+  <!-- Apple Music Full-Screen Now Playing Sheet -->
+  <div class="apple-full-sheet" id="appleFullSheet" aria-hidden="true" role="dialog" aria-label="Now Playing Full Screen">
+    <div class="apple-sheet-bg" id="appleSheetBg"></div>
+    <div class="apple-sheet-inner">
+      <div class="apple-sheet-handle-row">
+        <button class="apple-sheet-handle" id="appleSheetClose" type="button" aria-label="Close full player"></button>
+      </div>
+      <div class="apple-sheet-art-wrap">
+        <img class="apple-sheet-art" id="appleSheetArt" src="icon.png" alt="Track cover art">
+      </div>
+      <div class="apple-sheet-meta">
+        <div>
+          <h2 class="apple-sheet-title" id="appleSheetTitle">Classic</h2>
+          <p class="apple-sheet-artist" id="appleSheetArtist">CYPRESS SIAH · Vwaza Music</p>
+        </div>
+        <button class="apple-mini-btn apple-sheet-like" id="appleSheetLike" type="button" aria-label="Like track">♥</button>
+      </div>
+      <div class="apple-sheet-player" id="appleSheetPlayer"></div>
+      <div class="apple-sheet-controls">
+        <button class="apple-sheet-ctrl" id="appleSheetPrev" type="button" aria-label="Previous">⏮</button>
+        <a class="btn apple-sheet-ext" id="appleSheetExt" target="_blank" rel="noopener noreferrer">Open ↗</a>
+        <button class="apple-sheet-ctrl" id="appleSheetNext" type="button" aria-label="Next">⏭</button>
+      </div>
+      <div class="apple-sheet-footer">
+        <button class="apple-pill-btn" id="appleSheetNotes" type="button">Lyrics &amp; Notes</button>
+        <button class="apple-pill-btn" id="appleSheetShare" type="button">Share</button>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
