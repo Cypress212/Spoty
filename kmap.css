@@ -1255,3 +1255,14 @@ body { padding-bottom: calc(156px + env(safe-area-inset-bottom, 0px)) !important
   background: var(--accent, #fa2d48);
   border-color: var(--accent, #fa2d48);
 }
+
+/* v29: Responsive volume track & touch-friendly thumb */
+.apple-vol-range {
+  touch-action: pan-x;
+  cursor: pointer;
+  transition: height 0.12s ease;
+}
+.apple-vol-range:hover { height: 7px; }
+.apple-vol-range::-webkit-slider-thumb { transition: transform 0.12s ease; }
+.apple-vol-range:active::-webkit-slider-thumb { transform: scale(1.2); }
+.apple-vol-range:focus-visible { outline: 2px solid var(--accent, #fa2d48); outline-offset: 4px; }

@@ -792,7 +792,7 @@
 
   // PWA Service Worker + Install Prompt
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=28').catch(() => {}));
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=29').catch(() => {}));
   }
   let deferredPrompt = null;
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; $('installAppBtn').hidden = false; });
@@ -906,7 +906,7 @@
   syncAutoplayUI();
 
 
-  // ---- v26: Simple Apple Volume Slider (synced mini + full sheet) ----
+  // ---- v29: Responsive Apple Volume Slider (touch, mouse, wheel, keys, volumechange sync) ----
   (function initAppleVolume() {
     const range = $('appleVolRange');
     const pct = $('appleVolPct');
@@ -915,6 +915,7 @@
     const mMute = $('appleMiniMute');
     if (!range || !pct || !muteBtn) return;
 
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
     let vol = 80;
     try {
       const saved = parseInt(localStorage.getItem('cs_volume'), 10);
@@ -922,33 +923,62 @@
     } catch (_) {}
     let lastNonZero = vol > 0 ? vol : 80;
 
-    function applyVolume(v, save = true) {
+    function paintTrack(el, v) {
+      if (!el) return;
+      el.style.background = `linear-gradient(to right, var(--accent, #fa2d48) 0%, var(--accent, #fa2d48) ${v}%, rgba(255,255,255,0.22) ${v}%, rgba(255,255,255,0.22) 100%)`;
+    }
+
+    function applyVolume(v, save = true, pushAudio = true) {
       vol = Math.max(0, Math.min(100, Math.round(v)));
       if (vol > 0) lastNonZero = vol;
       const icon = vol === 0 ? '🔇' : vol < 45 ? '🔉' : '🔊';
       range.value = String(vol);
-      pct.textContent = `${vol}%`;
+      paintTrack(range, vol);
+      pct.textContent = isIOS ? 'SYS' : `${vol}%`;
+      pct.title = isIOS ? 'On iPhone/iPad, use your hardware volume buttons' : `Volume ${vol}%`;
       muteBtn.textContent = icon;
-      if (mRange) mRange.value = String(vol);
+      if (mRange) { mRange.value = String(vol); paintTrack(mRange, vol); }
       if (mMute) mMute.textContent = icon;
-      if (audio) {
-        audio.volume = vol / 100;
-        audio.muted = vol === 0;
+      if (pushAudio && audio) {
+        try {
+          audio.volume = vol / 100;
+          audio.muted = vol === 0;
+        } catch (_) {}
       }
       if (save) {
         try { localStorage.setItem('cs_volume', String(vol)); } catch (_) {}
       }
     }
 
-    applyVolume(vol, false);
+    applyVolume(vol, false, true);
+
     range.addEventListener('input', () => applyVolume(Number(range.value)));
+    range.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      applyVolume(vol + (e.deltaY < 0 ? 5 : -5));
+    }, { passive: false });
+    range.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowRight') { e.preventDefault(); applyVolume(vol + 5); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') { e.preventDefault(); applyVolume(vol - 5); }
+    });
     muteBtn.addEventListener('click', () => applyVolume(vol === 0 ? lastNonZero : 0));
+
     if (mRange) {
       mRange.addEventListener('click', (e) => e.stopPropagation());
       mRange.addEventListener('input', (e) => { e.stopPropagation(); applyVolume(Number(mRange.value)); });
+      mRange.addEventListener('wheel', (e) => {
+        e.preventDefault(); e.stopPropagation();
+        applyVolume(vol + (e.deltaY < 0 ? 5 : -5));
+      }, { passive: false });
     }
     if (mMute) {
       mMute.addEventListener('click', (e) => { e.stopPropagation(); applyVolume(vol === 0 ? lastNonZero : 0); });
+    }
+    if (audio) {
+      audio.addEventListener('volumechange', () => {
+        const synced = audio.muted ? 0 : Math.round((audio.volume || 0) * 100);
+        if (synced !== vol) applyVolume(synced, false, false);
+      });
     }
   })();
 
