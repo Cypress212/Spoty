@@ -1,9 +1,9 @@
-const CACHE = 'cypress-siah-v17';
+const CACHE = 'cypress-siah-v18';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './kmap.css?v=17',
-  './app.js?v=17',
+  './kmap.css?v=18',
+  './app.js?v=18',
   './manifest.webmanifest',
   './icon.png'
 ];
