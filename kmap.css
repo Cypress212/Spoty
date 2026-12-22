@@ -878,3 +878,22 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   color: var(--text-2, #a1a1aa);
   line-height: 1.5;
 }
+
+/* v22: unified playback & clean zero-placeholder states */
+#playerDock, #restorePill { display: none !important; }
+body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 900px) { body { padding-bottom: 48px; } }
+.empty-state-card {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.empty-state-card strong { font-size: 1.05rem; display: block; margin-bottom: 4px; }
+.empty-state-card p { margin: 0; color: var(--text-2, #a1a1aa); font-size: 0.92rem; max-width: 560px; }

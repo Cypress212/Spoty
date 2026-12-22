@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cypress212.github.io/Spoty/sitemap.xml

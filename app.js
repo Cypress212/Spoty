@@ -98,17 +98,9 @@
     { name: 'YouTube', label: '@cypress_siah', url: 'https://www.youtube.com/@cypress_siah' }
   ];
 
-  const MERCH = [
-    { name: 'Essential Black Tee', price: '$16', note: 'Heavyweight cotton · S–XL', bg: 'linear-gradient(145deg,#1f1f23,#0b0b0d)', tag: 'DROP 01' },
-    { name: 'Paranoia Hoodie', price: '$32', note: 'Embroidered mark · Limited', bg: 'linear-gradient(145deg,#2a1016,#0b0b0d)', tag: 'LIMITED' },
-    { name: 'Nightline Sample Kit', price: '$12', note: 'WAV drums, 808s & loops', bg: 'linear-gradient(145deg,#0d1d33,#0b0b0d)', tag: 'DIGITAL' }
-  ];
+  const MERCH = [];
 
-  const SHOWS = [
-    { id: 'loft-26', mon: 'JAN', day: '10', title: 'The Loft — Live Set', venue: 'The Loft, Main Hall · 2026', live: false },
-    { id: 'river-26', mon: 'FEB', day: '21', title: 'River Stage Showcase', venue: 'River Stage Amphitheater · 2026', live: true },
-    { id: 'studio-26', mon: 'APR', day: '18', title: 'Acoustic & Synth Session', venue: 'Nightline Studio Livestream · 2026', live: true }
-  ];
+  const SHOWS = [];
 
   const RATES = [
     { id: 'mp3', name: 'MP3 Lease', price: 'From $25' },
@@ -689,7 +681,14 @@
       sg.appendChild(a);
     });
     const mg = $('merchGrid'); mg.textContent = '';
-    MERCH.forEach(m => {
+    if (!MERCH.length) {
+      const card = document.createElement('div');
+      card.className = 'empty-state-card';
+      card.innerHTML = '<div><strong>Drops &amp; Beat Kits Coming Soon</strong><p>Need custom beats, mixing, or licensing right now? Reach out directly.</p></div><button class="btn" type="button" id="emptyMerchBtn">Inquire / Book</button>';
+      mg.appendChild(card);
+      const eb = $('emptyMerchBtn');
+      if (eb) eb.addEventListener('click', () => openModal('Beats, Licensing & Merch Inquiry'));
+    } else MERCH.forEach(m => {
       const c = document.createElement('article'); c.className = 'album-card';
       const v = document.createElement('div'); v.className = 'merch-visual'; v.style.background = m.bg; v.textContent = m.tag;
       const h = document.createElement('h3'); h.className = 'album-title'; h.textContent = `${m.name} — ${m.price}`;
@@ -703,6 +702,15 @@
   function renderShows() {
     const saved = new Set(lsGet('cs_rsvps', []));
     const box = $('showsList'); box.textContent = '';
+    if (!SHOWS.length) {
+      const card = document.createElement('div');
+      card.className = 'empty-state-card';
+      card.innerHTML = '<div><strong>No Upcoming Shows Announced</strong><p>Available for live sets, campus shows, and studio collaborations in Lilongwe and beyond.</p></div><button class="btn" type="button" id="emptyShowsBtn">Book Cypress Siah</button>';
+      box.appendChild(card);
+      const eb = $('emptyShowsBtn');
+      if (eb) eb.addEventListener('click', () => openModal('Live Show Booking Inquiry'));
+      return;
+    }
     SHOWS.forEach(s => {
       const r = document.createElement('div'); r.className = 'glass-row';
       const d = document.createElement('div'); d.className = 'date-col';
@@ -782,7 +790,7 @@
 
   // PWA Service Worker + Install Prompt
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=21').catch(() => {}));
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=22').catch(() => {}));
   }
   let deferredPrompt = null;
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; $('installAppBtn').hidden = false; });
@@ -796,6 +804,30 @@
   // Init
   $('currentYear').textContent = String(new Date().getFullYear());
   applyTheme(lsGet('cs_theme', 'rose'));
+
+  // Unified player behavior: smooth-scroll to live Audiomack stream card when hero Play is clicked
+  const _heroBtn = $('heroPlayBtn');
+  if (_heroBtn) {
+    _heroBtn.addEventListener('click', () => {
+      const idx = TRACKS.findIndex(t => t.embedUrl);
+      if (idx >= 0) {
+        currentIndex = idx;
+        syncUI();
+        const card = $('inAppStreamCard');
+        if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  }
+
+
+  window.addEventListener('error', (ev) => {
+    const el = ev.target;
+    if (el && el.tagName === 'IMG' && !el.dataset.fb) {
+      el.dataset.fb = '1';
+      el.src = 'icon.png';
+    }
+  }, true);
+
   renderMusic(); renderStatic(); renderShows(); renderArchive();
   playAt(0, false);
   setCollapsed(Boolean(lsGet('cs_collapsed', false)), false);
