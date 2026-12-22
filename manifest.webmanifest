@@ -1,0 +1,49 @@
+{
+  "name": "CYPRESS SIAH \u2014 Music Portfolio",
+  "short_name": "CYPRESS SIAH",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0a0c",
+  "theme_color": "#fa2d48",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Listen",
+      "url": "./#home",
+      "icons": [
+        {
+          "src": "icon.png",
+          "sizes": "512x512"
+        }
+      ]
+    },
+    {
+      "name": "Shows",
+      "url": "./#shows",
+      "icons": [
+        {
+          "src": "icon.png",
+          "sizes": "512x512"
+        }
+      ]
+    },
+    {
+      "name": "Press Kit",
+      "url": "./#epk",
+      "icons": [
+        {
+          "src": "icon.png",
+          "sizes": "512x512"
+        }
+      ]
+    }
+  ]
+}

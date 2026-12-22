@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071a10"/><stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <radialGradient id="pg" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#1db954" stop-opacity="0.58"/><stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="20" fill="url(#pbg)"/>
+  <circle cx="200" cy="186" r="145" fill="url(#pg)"/>
+  <circle cx="200" cy="186" r="102" fill="none" stroke="#1db954" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="200" cy="186" r="68" fill="none" stroke="#1ed760" stroke-opacity="0.5" stroke-width="2"/>
+  <circle cx="200" cy="186" r="36" fill="#1db954" fill-opacity="0.2" stroke="#1ed760" stroke-width="2"/>
+  <path d="M55,260 Q130,210 200,260 T345,260" fill="none" stroke="#1ed760" stroke-width="3" stroke-opacity="0.72"/>
+  <text x="200" y="346" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="22" letter-spacing="4" fill="#fff" text-anchor="middle">PARANOIA</text>
+  <text x="200" y="370" font-family="Inter,Arial,sans-serif" font-size="11" letter-spacing="2.5" fill="#9ca3af" text-anchor="middle">CYPRESS SIAH</text>
+</svg>

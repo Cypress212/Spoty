@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="rose">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>CYPRESS SIAH</title>
+  <meta name="description" content="Official music portfolio, player, shows, EPK, and vault archive for CYPRESS SIAH.">
+  <meta name="theme-color" content="#fa2d48" id="metaThemeColor">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CYPRESS SIAH">
+  <meta property="og:type" content="music.musician">
+  <meta property="og:title" content="CYPRESS SIAH — Music Portfolio">
+  <meta property="og:description" content="Stream singles, explore shows, book sessions, or download the press kit.">
+  <meta property="og:image" content="icon.png">
+  <meta property="og:url" content="https://cypress212.github.io/Spoty/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="kmap.css?v=15">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- Single Clean Frosted Top Navigation -->
+  <header class="topbar">
+    <a class="brand" href="#home" data-tab="home">
+      <span class="brand-dot" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+      </span>
+      <span>CYPRESS SIAH</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <button class="nav-link active" data-tab="home" type="button">Listen</button>
+      <button class="nav-link" data-tab="shows" type="button">Shows</button>
+      <button class="nav-link" data-tab="epk" type="button">EPK</button>
+      <button class="nav-link" data-tab="archive" type="button">Vault</button>
+      <button class="nav-link" data-tab="contact" type="button">Contact</button>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="swatches" role="group" aria-label="Accent color">
+        <button class="swatch active" data-theme-pick="rose" style="background:#fa2d48" title="Rose"></button>
+        <button class="swatch" data-theme-pick="emerald" style="background:#30d158" title="Emerald"></button>
+        <button class="swatch" data-theme-pick="sky" style="background:#0a84ff" title="Sky"></button>
+      </div>
+      <button class="btn sm" id="installAppBtn" type="button" hidden>Install</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- TAB: LISTEN (HOME + MUSIC) -->
+    <section class="tab-panel active" id="tab-home">
+      <div class="hero-split">
+        <div>
+          <p class="eyebrow">Featured Release · 2025</p>
+          <h1 class="hero-title">CYPRESS SIAH</h1>
+          <p class="hero-lead">Atmospheric electronic production and intimate songwriting. Producer, singer, and engineer.</p>
+          <div class="hero-cta">
+            <button class="btn" id="heroPlayBtn" type="button">▶ Play Paranoia</button>
+            <button class="btn glass" id="openLicenseHeroBtn" type="button">Bookings &amp; Beats</button>
+          </div>
+        </div>
+        <div class="hero-art-wrap">
+          <img class="hero-art" id="heroArt" src="assets/art-paranoia.svg" alt="Paranoia cover art">
+          <canvas id="heroVisualizer" width="260" height="24" aria-hidden="true"></canvas>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Releases</h2>
+          <div class="filter-row" id="musicFilters" style="margin:0;">
+            <button class="filter-pill active" data-filter="all" type="button">All</button>
+            <button class="filter-pill" data-filter="liked" type="button">♥ Liked</button>
+            <button class="filter-pill" data-filter="Single" type="button">Singles</button>
+            <button class="filter-pill" data-filter="EP" type="button">EPs</button>
+          </div>
+        </div>
+        <div class="album-grid" id="albumGrid"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Top Tracks</h2>
+          <button class="text-link" id="playAllBtn" type="button">Play All</button>
+        </div>
+        <div class="track-list" id="trackList"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>Stream Everywhere</h2></div>
+        <div class="stream-grid" id="streamGrid"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>Merch &amp; Drops</h2></div>
+        <div class="merch-grid" id="merchGrid"></div>
+      </section>
+    </section>
+
+    <!-- TAB: SHOWS -->
+    <section class="tab-panel" id="tab-shows">
+      <div class="page-header">
+        <h1>Shows</h1>
+        <p>Upcoming live sets and studio livestreams. Reminders save directly in your browser.</p>
+      </div>
+      <div class="glass-list" id="showsList"></div>
+    </section>
+
+    <!-- TAB: EPK -->
+    <section class="tab-panel" id="tab-epk">
+      <div class="page-header">
+        <h1>Press Kit</h1>
+        <p>Bios, stage rider, and artwork for promoters, DJs, and press.</p>
+      </div>
+      <div class="two-col">
+        <div class="glass-card">
+          <h3>Short Bio</h3>
+          <p id="shortBioText">CYPRESS SIAH is a producer, singer, and songwriter blending moody electronic production with intimate vocals. Following 2024's "Power From The Block" and "Midnight Drive," 2025 single "Paranoia" marks a darker, atmospheric chapter crafted for late-night headphones and live stages.</p>
+          <h3 style="margin-top:22px;">Full Bio</h3>
+          <p id="longBioText">Emerging from underground studio sessions, CYPRESS SIAH writes, produces, and engineers records built around nocturnal synths, crisp percussion, and honest storytelling. Available for live performances, collaborations, mixing/mastering, and licensing.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+            <button class="btn sm" id="copyShortBioBtn" type="button">Copy Short Bio</button>
+            <button class="btn glass sm" id="copyLongBioBtn" type="button">Copy Full Bio</button>
+          </div>
+        </div>
+        <div class="glass-card">
+          <h3>Stage &amp; Tech Rider</h3>
+          <ul>
+            <li>1× Dynamic or condenser vocal mic (wireless preferred)</li>
+            <li>Stereo DI input for laptop / backing stems (TRS / XLR)</li>
+            <li>In-ear monitor or 2× floor wedges with vocal reverb</li>
+            <li>Chest-height producer table with AC power strip</li>
+            <li>20-minute line check recommended</li>
+          </ul>
+          <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn glass sm" href="icon.png" download="cypress-siah-icon.png">Download Icon</a>
+            <button class="btn sm" id="epkInquiryBtn" type="button">Press Inquiry</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: VAULT -->
+    <section class="tab-panel" id="tab-archive">
+      <div class="page-header">
+        <h1>Vault</h1>
+        <p>Searchable archive of mastered tracks, sessions, and reference cuts.</p>
+      </div>
+      <input id="archiveSearch" class="search-input" type="search" placeholder="Search tracks or artists…">
+      <div class="glass-list" id="archiveList"></div>
+      <div style="margin-top:20px;text-align:center;">
+        <button id="archiveLoadMore" class="btn glass sm" type="button">Load more</button>
+      </div>
+    </section>
+
+    <!-- TAB: CONTACT -->
+    <section class="tab-panel" id="tab-contact">
+      <div class="page-header">
+        <h1>Contact</h1>
+        <p>Bookings, beat leases, mixing/mastering, collaborations, and press.</p>
+      </div>
+      <div class="two-col">
+        <div class="glass-card">
+          <h3>Direct</h3>
+          <p><a class="text-link" href="mailto:josephkampenya212@gmail.com">josephkampenya212@gmail.com</a></p>
+          <p>Typically replies within 48 hours. Include scope, dates, and location.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+            <button class="btn sm" id="openLicenseContactBtn" type="button">License &amp; Rates</button>
+            <button class="btn glass sm" id="copyEmailBtn" type="button">Copy Email</button>
+          </div>
+          <p style="margin-top:22px;font-size:0.8rem;color:var(--text-3);">Shortcuts: Space Play/Pause · ←/→ Seek · Shift+←/→ Skip · M Mute · L Lyrics · F Full Player</p>
+        </div>
+        <div class="glass-card">
+          <h3>Send a Message</h3>
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="field"><label for="cName">Name</label><input id="cName" required placeholder="Your name"></div>
+              <div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email" required placeholder="you@email.com"></div>
+            </div>
+            <div class="field"><label for="cSubject">Topic</label>
+              <select id="cSubject" required>
+                <option value="">Select…</option>
+                <option value="Booking">Booking</option>
+                <option value="Beat License">Beat License</option>
+                <option value="Mixing & Mastering">Mixing &amp; Mastering</option>
+                <option value="Collaboration">Collaboration</option>
+                <option value="Press">Press</option>
+              </select>
+            </div>
+            <div class="field"><label for="cMessage">Message</label><textarea id="cMessage" rows="4" required placeholder="Tell me about your project…"></textarea></div>
+            <button class="btn" type="submit">Prepare Email</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>© <span id="currentYear">2026</span> CYPRESS SIAH</span>
+      <span>Personal listening only · Contact for licensing</span>
+    </footer>
+  </main>
+
+  <!-- Mobile Bottom Tab Bar -->
+  <nav class="mobile-tabbar" aria-label="Mobile navigation">
+    <button class="m-tab active" data-tab="home" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7.5V21h-6v-6H9v6H3V10.5z"/></svg><span>Listen</span></button>
+    <button class="m-tab" data-tab="shows" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg><span>Shows</span></button>
+    <button class="m-tab" data-tab="epk" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2z"/></svg><span>EPK</span></button>
+    <button class="m-tab" data-tab="archive" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-8l-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/></svg><span>Vault</span></button>
+    <button class="m-tab" data-tab="contact" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span>Contact</span></button>
+  </nav>
+
+  <!-- Floating Glass Player Dock (Drag UP -> Full Screen, Drag DOWN -> Pill) -->
+  <button class="restore-pill" id="restorePill" type="button">▲ Paranoia</button>
+  <footer class="player-dock" id="playerDock" aria-label="Audio player">
+    <button class="dock-handle" id="dockHandle" type="button" aria-label="Drag up for full screen, down to hide"></button>
+    <div class="dock-track" id="dockTrackInfo">
+      <img id="playerArt" src="assets/art-paranoia.svg" alt="Now playing">
+      <div style="min-width:0;">
+        <div class="dock-title" id="playerTitle">Paranoia</div>
+        <div class="dock-artist" id="playerArtist">CYPRESS SIAH</div>
+      </div>
+    </div>
+    <div class="dock-center">
+      <button class="icon-btn" id="playerPrev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
+      <button class="dock-play" id="playerPlay" type="button" aria-label="Play or pause"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <button class="icon-btn" id="playerNext" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+    </div>
+    <div class="dock-right">
+      <button class="icon-btn" id="playerLikeBtn" type="button" aria-label="Like"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+      <button class="icon-btn" id="openLyricsBtn" type="button" aria-label="Lyrics"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 14H8v-2h8v2zm0-4H8v-2h8v2z"/></svg></button>
+      <button class="icon-btn" id="queueToggleBtn" type="button" aria-label="Queue"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z"/></svg></button>
+      <button class="icon-btn" id="dockCollapseBtn" type="button" aria-label="Hide player"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Now Playing Sheet -->
+  <section class="full-sheet" id="fullSheet" aria-hidden="true">
+    <div style="width:100%;max-width:460px;">
+      <div class="sheet-grabber" id="sheetGrabber"></div>
+      <div class="sheet-head">
+        <button class="icon-btn" id="fsCloseBtn" type="button" aria-label="Minimize"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button>
+        <span style="font-size:0.75rem;color:var(--text-2);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;" id="fsStatus">Now Playing</span>
+        <button class="icon-btn" id="fsShareBtn" type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg></button>
+      </div>
+    </div>
+    <div class="sheet-body">
+      <img class="sheet-art" id="fsArt" src="assets/art-paranoia.svg" alt="Cover">
+      <div class="sheet-meta">
+        <div>
+          <h2 class="sheet-title" id="fsTitle">Paranoia</h2>
+          <p class="sheet-artist" id="fsArtist">CYPRESS SIAH · 92 BPM</p>
+        </div>
+        <button class="icon-btn" id="fsLikeBtn" type="button" aria-label="Like"><svg viewBox="0 0 24 24" fill="currentColor" style="width:22px;height:22px;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+      </div>
+      <div class="wave-row">
+        <span id="fsCurrent">0:00</span>
+        <canvas id="fsWaveCanvas" width="380" height="28"></canvas>
+        <span id="fsDuration">3:24</span>
+      </div>
+      <div class="sheet-controls">
+        <button class="icon-btn" id="fsShuffleBtn" type="button" aria-label="Shuffle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg></button>
+        <button class="icon-btn" id="fsPrevBtn" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="currentColor" style="width:28px;height:28px;"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
+        <button class="sheet-play" id="fsPlayBtn" type="button" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+        <button class="icon-btn" id="fsNextBtn" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="currentColor" style="width:28px;height:28px;"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+        <button class="icon-btn" id="fsRepeatBtn" type="button" aria-label="Repeat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg></button>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn glass sm" id="fsLyricsBtn" type="button">Lyrics &amp; Notes</button>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:var(--text-2)"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+        <input id="fsVolume" class="range-slider" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volume">
+      </div>
+    </div>
+  </section>
+
+  <!-- Lyrics & Track Notes Drawer -->
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="drawer" id="notesDrawer" aria-label="Lyrics and notes">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 id="drawerTitle" style="margin:0;font-size:1.25rem;">Paranoia</h2>
+      <button class="btn glass sm" id="closeDrawerBtn" type="button">Close</button>
+    </div>
+    <img id="drawerArt" src="assets/art-paranoia.svg" alt="Artwork" style="width:100%;border-radius:14px;aspect-ratio:1/1;object-fit:cover;">
+    <p id="drawerMeta" style="margin:0;color:var(--accent);font-size:0.84rem;font-weight:600;"></p>
+    <p id="drawerStory" style="margin:0;color:var(--text-2);font-size:0.9rem;"></p>
+    <div class="lyrics-box" id="drawerLyrics"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn sm" id="drawerShareBtn" type="button">Share Link</button>
+      <button class="btn glass sm" id="drawerLicenseBtn" type="button">License Inquiry</button>
+    </div>
+  </aside>
+
+  <!-- Queue Popover -->
+  <div class="queue-pop" id="queuePop">
+    <strong style="display:block;margin-bottom:8px;font-size:0.84rem;">Up Next</strong>
+    <div id="queueList"></div>
+  </div>
+
+  <!-- License / Booking Modal -->
+  <div class="modal-wrap" id="licenseModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2 style="margin:0;font-size:1.2rem;">Bookings &amp; Licenses</h2>
+        <button class="btn glass sm" id="closeModalBtn" type="button">Close</button>
+      </div>
+      <div class="rate-grid" id="rateGrid"></div>
+      <form id="licenseForm">
+        <div class="form-row">
+          <div class="field"><label for="lName">Name</label><input id="lName" required placeholder="Your name"></div>
+          <div class="field"><label for="lEmail">Email</label><input id="lEmail" type="email" required placeholder="you@email.com"></div>
+        </div>
+        <div class="field"><label for="lNotes">Details</label><textarea id="lNotes" rows="3" placeholder="Dates, track name, or city…"></textarea></div>
+        <button class="btn" type="submit">Send Inquiry</button>
+      </form>
+    </div>
+  </div>
+
+  <audio id="audioEngine" crossorigin="anonymous" preload="metadata"></audio>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js?v=15" defer></script>
+</body>
+</html>
