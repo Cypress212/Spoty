@@ -4,6 +4,7 @@
   const TRACKS = [
     {
       id: 'classic', title: 'Classic', artist: 'CYPRESS SIAH × Flowst', type: 'Single', year: '2026',
+      platform: 'Vwaza Music', url: 'https://music.vwaza.com/song/classic-__-cypress-siah_-x-_-flowst-_-prodby-djlex-p-st-rec-01-fdc75c53',
       bpm: 'Trap', key: 'Prod. DjLex-p @ ST Rec', duration: '4:18', durationSec: 258,
       art: 'https://cdn.vwaza.live/artworks/KNNFlvhLkMH415xoyHpXT3XdZWzPAlmk74Y13QpL1fS42zAFr3HzWli8oIFRoDB3.jpg', src: 'audio/classic.mp3',
       story: 'Trap single with Flowst, produced by DjLex-p at ST Rec. Released May 26, 2026 on Vwaza Music (https://music.vwaza.com/song/classic-__-cypress-siah_-x-_-flowst-_-prodby-djlex-p-st-rec-01-fdc75c53).',
@@ -11,6 +12,7 @@
     },
     {
       id: 'my-way', title: 'MY WAY', artist: 'CYPRESS SIAH & FRED-I', type: 'Single', year: '2026',
+      platform: 'Vwaza Music', url: 'https://music.vwaza.com/song/my-way_-cypress-siah-fred-i-3eba6a7d',
       bpm: 'Trap', key: 'May 26, 2026', duration: '3:56', durationSec: 236,
       art: 'https://cdn.vwaza.live/artworks/JfMEGmZXhBDFNIQK168SMlGY0LqHkQjno9mhqemJ7j16hawfkGoUjrjZ155szWcq.webp', src: 'audio/my-way.mp3',
       story: 'Raw, focused energy about doing things on your own terms. Released May 26, 2026 on Vwaza Music (https://music.vwaza.com/song/my-way_-cypress-siah-fred-i-3eba6a7d).',
@@ -18,6 +20,8 @@
     },
     {
       id: 'paranoia', title: 'PARANOIA', artist: 'CYPRESS SIAH', type: 'Single', year: '2026',
+      platform: 'Audiomack', url: 'https://audiomack.com/Cypress211/song/paranoia',
+      embedUrl: 'https://audiomack.com/embed/Cypress211/song/paranoia',
       bpm: 'Hip-Hop/Rap', key: 'Prod. Cypress Siah', duration: '3:20', durationSec: 200,
       art: 'data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20400%20400%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id=%22bg%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset=%220%25%22%20stop-color=%22%232a0d14%22/%3E%3Cstop%20offset=%22100%25%22%20stop-color=%22%2309090b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3CradialGradient%20id=%22gl%22%20cx=%2250%25%22%20cy=%2244%25%22%20r=%2252%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset=%220%25%22%20stop-color=%22%23fa2d48%22%20stop-opacity=%220.58%22/%3E%3Cstop%20offset=%22100%25%22%20stop-color=%22%23000%22%20stop-opacity=%220%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width=%22400%22%20height=%22400%22%20rx=%2220%22%20fill=%22url%28%23bg%29%22/%3E%0A%20%20%3Ccircle%20cx=%22200%22%20cy=%22176%22%20r=%22148%22%20fill=%22url%28%23gl%29%22/%3E%0A%20%20%3Ccircle%20cx=%22200%22%20cy=%22176%22%20r=%22102%22%20fill=%22none%22%20stroke=%22%23fa2d48%22%20stroke-opacity=%220.34%22%20stroke-width=%222%22/%3E%0A%20%20%3Ccircle%20cx=%22200%22%20cy=%22176%22%20r=%2266%22%20fill=%22none%22%20stroke=%22%23fa2d48%22%20stroke-opacity=%220.52%22%20stroke-width=%222%22/%3E%0A%20%20%3Ccircle%20cx=%22200%22%20cy=%22176%22%20r=%2234%22%20fill=%22%23fa2d48%22%20fill-opacity=%220.22%22%20stroke=%22%23fa2d48%22%20stroke-width=%222%22/%3E%0A%20%20%3Ctext%20x=%22200%22%20y=%22338%22%20font-family=%22Inter%2CArial%2Csans-serif%22%20font-weight=%22700%22%20font-size=%2222%22%20letter-spacing=%223.2%22%20fill=%22%23ffffff%22%20text-anchor=%22middle%22%3EPARANOIA%3C/text%3E%0A%20%20%3Ctext%20x=%22200%22%20y=%22366%22%20font-family=%22Inter%2CArial%2Csans-serif%22%20font-size=%2211%22%20letter-spacing=%222.2%22%20fill=%22%23d1d5db%22%20text-anchor=%22middle%22%3ECYPRESS%20SIAH%20%C2%B7%202026%3C/text%3E%0A%3C/svg%3E', src: 'audio/paranoia.mp3',
       story: 'Released October 16, 2026 on Audiomack (Album: Download, https://audiomack.com/Cypress211/song/paranoia).',
@@ -25,6 +29,8 @@
     },
     {
       id: 'yontamaria-fleet', title: 'Yontamaria Fleet', artist: 'CYPRESS SIAH', type: 'Single', year: '2026',
+      platform: 'Audiomack', url: 'https://audiomack.com/Cypress211/song/yontamaria-fleet-beats-by-cypresssiah',
+      embedUrl: 'https://audiomack.com/embed/Cypress211/song/yontamaria-fleet-beats-by-cypresssiah',
       bpm: 'Dancehall Trap', key: 'Beats_By_CypressSiah', duration: '2:50', durationSec: 170,
       art: 'https://i.audiomack.com/Cypress211/ee1ca2c6e2.webp', src: 'audio/yontamaria-fleet.mp3',
       story: 'Dancehall Trap release produced by Beats_By_CypressSiah. Released July 13, 2026 on Audiomack (https://audiomack.com/Cypress211/song/yontamaria-fleet-beats-by-cypresssiah).',
@@ -32,6 +38,7 @@
     },
     {
       id: 'taliban-prod', title: 'Taliban (ft. Lucid)', artist: 'Busy Brain · Prod. Jk warrior & Cypress Siah', type: 'EP', year: '2025',
+      platform: 'Malawi Music', url: 'https://www.malawi-music.com/song/taliban-ft-lucid-prod-jk-warrior-cypress-siah-24791',
       bpm: 'Dancehall', key: '193 Downloads · 21 Plays', duration: '3:17', durationSec: 197,
       art: 'data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20400%20400%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id=%22bg%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset=%220%25%22%20stop-color=%22%23092116%22/%3E%3Cstop%20offset=%22100%25%22%20stop-color=%22%23070a09%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3CradialGradient%20id=%22gl%22%20cx=%2250%25%22%20cy=%2244%25%22%20r=%2252%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset=%220%25%22%20stop-color=%22%2330d158%22%20stop-opacity=%220.58%22/%3E%3Cstop%20offset=%22100%25%22%20stop-color=%22%23000%22%20stop-opacity=%220%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width=%22400%22%20height=%22400%22%20rx=%2220%22%20fill=%22url%28%23bg%29%22/%3E%0A%20%20%3Ccircle%20cx=%22200%22%20cy=%22176%22%20r=%22148%22%20fill=%22url%28%23gl%29%22/%3E%0A%20%20%3Ccircle%20cx=%22200%22%20cy=%22176%22%20r=%22102%22%20fill=%22none%22%20stroke=%22%2330d158%22%20stroke-opacity=%220.34%22%20stroke-width=%222%22/%3E%0A%20%20%3Ccircle%20cx=%22200%22%20cy=%22176%22%20r=%2266%22%20fill=%22none%22%20stroke=%22%2330d158%22%20stroke-opacity=%220.52%22%20stroke-width=%222%22/%3E%0A%20%20%3Ccircle%20cx=%22200%22%20cy=%22176%22%20r=%2234%22%20fill=%22%2330d158%22%20fill-opacity=%220.22%22%20stroke=%22%2330d158%22%20stroke-width=%222%22/%3E%0A%20%20%3Ctext%20x=%22200%22%20y=%22338%22%20font-family=%22Inter%2CArial%2Csans-serif%22%20font-weight=%22700%22%20font-size=%2222%22%20letter-spacing=%223.2%22%20fill=%22%23ffffff%22%20text-anchor=%22middle%22%3ETALIBAN%3C/text%3E%0A%20%20%3Ctext%20x=%22200%22%20y=%22366%22%20font-family=%22Inter%2CArial%2Csans-serif%22%20font-size=%2211%22%20letter-spacing=%222.2%22%20fill=%22%23d1d5db%22%20text-anchor=%22middle%22%3EPROD.%20JK%20WARRIOR%20&amp;%20CYPRESS%20SIAH%3C/text%3E%0A%3C/svg%3E', src: 'audio/taliban.mp3',
       story: 'Co-produced by Jk warrior & Cypress Siah for Busy Brain ft. Lucid. Added May 21, 2025 on Malawi Music (https://www.malawi-music.com/song/taliban-ft-lucid-prod-jk-warrior-cypress-siah-24791).',
@@ -39,6 +46,8 @@
     },
     {
       id: 'december-vibez', title: 'DECEMBER VIBEZ', artist: 'CYPRESS SIAH', type: 'Single', year: '2024',
+      platform: 'Audiomack', url: 'https://audiomack.com/Cypress211/song/december-vibez',
+      embedUrl: 'https://audiomack.com/embed/Cypress211/song/december-vibez',
       bpm: 'Afro-Hip-Hop', key: 'Album: 6745-2301', duration: '2:25', durationSec: 145,
       art: 'https://i.audiomack.com/Cypress-51/2448226843.webp', src: 'audio/december-vibez.mp3',
       story: 'Energetic hip-hop dance track produced by Cypress Siah. Released December 18, 2024 on Audiomack (24 plays, https://audiomack.com/Cypress211/song/december-vibez).',
@@ -46,6 +55,8 @@
     },
     {
       id: 'sayonara', title: 'SAYONARA', artist: 'CYPRESS SIAH', type: 'Single', year: '2024',
+      platform: 'Audiomack', url: 'https://audiomack.com/Cypress211/song/sayonara',
+      embedUrl: 'https://audiomack.com/embed/Cypress211/song/sayonara',
       bpm: 'Single', key: 'Dec 18, 2024', duration: '2:54', durationSec: 174,
       art: 'https://i.audiomack.com/Cypress-51/cd2bb0f794.webp', src: 'audio/sayonara.mp3',
       story: 'Released December 18, 2024 on Audiomack (https://audiomack.com/Cypress211/song/sayonara).',
@@ -53,6 +64,8 @@
     },
     {
       id: 'this-is-war', title: 'THIS IS WAR', artist: 'CYPRESS SIAH', type: 'Single', year: '2024',
+      platform: 'Audiomack', url: 'https://audiomack.com/Cypress211/song/this-is-war',
+      embedUrl: 'https://audiomack.com/embed/Cypress211/song/this-is-war',
       bpm: 'Hip-Hop/Rap', key: 'Album: THE MAZE', duration: '3:04', durationSec: 184,
       art: 'https://i.audiomack.com/Cypress-51/0fd6a6e66c.webp?width=640', src: 'audio/this-is-war.mp3',
       story: 'Released April 10, 2024 on Audiomack from THE MAZE (https://audiomack.com/Cypress211/song/this-is-war).',
@@ -60,6 +73,8 @@
     },
     {
       id: 'time-will-tell', title: 'Time Will Tell', artist: 'Cypress x Kc', type: 'Single', year: '2023',
+      platform: 'Audiomack', url: 'https://audiomack.com/Cypress211/song/time-will-tellprodbyblxck-fyxh',
+      embedUrl: 'https://audiomack.com/embed/Cypress211/song/time-will-tellprodbyblxck-fyxh',
       bpm: 'Hip-Hop/Rap', key: 'Prod. Blxck Fyxh', duration: '2:27', durationSec: 147,
       art: 'https://i.audiomack.com/cypress-51/c099489eee.webp', src: 'audio/time-will-tell.mp3',
       story: 'Collaboration with KC, produced by Blxck Fyxh. Released May 21, 2023 on Audiomack (https://audiomack.com/Cypress211/song/time-will-tellprodbyblxck-fyxh).',
@@ -67,6 +82,8 @@
     },
     {
       id: 'pick-up-the-phone', title: 'Pick Up The Phone', artist: 'CYPRESS SIAH', type: 'Single', year: '2023',
+      platform: 'Audiomack', url: 'https://audiomack.com/Cypress211/song/pick-up-the-phone',
+      embedUrl: 'https://audiomack.com/embed/Cypress211/song/pick-up-the-phone',
       bpm: 'Afrosounds', key: 'Prod. Syprus', duration: '3:47', durationSec: 227,
       art: 'https://i.audiomack.com/Cypress-51/9885d783c5.webp', src: 'audio/pick-up-the-phone.mp3',
       story: 'Afrosounds single produced by Syprus. Released May 19, 2023 on Audiomack (https://audiomack.com/Cypress211/song/pick-up-the-phone).',
@@ -259,6 +276,44 @@
     $('drawerArt').src = t.art;
     $('drawerMeta').textContent = `${t.year} · ${t.type} · ${t.bpm} · ${t.key}`;
     $('drawerStory').textContent = t.story;
+    let dLink = $('drawerStreamBtn');
+    if (!dLink && $('drawerStory') && $('drawerStory').parentNode) {
+      dLink = document.createElement('a');
+      dLink.id = 'drawerStreamBtn';
+      dLink.className = 'platform-link-btn';
+      dLink.target = '_blank';
+      dLink.rel = 'noopener noreferrer';
+      $('drawerStory').parentNode.insertBefore(dLink, $('drawerStory'));
+    }
+    let dEmbed = $('drawerEmbedWrap');
+    if (!dEmbed && $('drawerStory') && $('drawerStory').parentNode) {
+      dEmbed = document.createElement('div');
+      dEmbed.id = 'drawerEmbedWrap';
+      dEmbed.className = 'drawer-embed-wrap';
+      $('drawerStory').parentNode.insertBefore(dEmbed, $('drawerStory'));
+    }
+    if (dEmbed) {
+      if (t.embedUrl) {
+        if (dEmbed.dataset.src !== t.embedUrl) {
+          dEmbed.dataset.src = t.embedUrl;
+          dEmbed.innerHTML = `<iframe src="${t.embedUrl}" scrolling="no" width="100%" height="252" frameborder="0" allow="autoplay; encrypted-media" loading="lazy" title="${t.title} on Audiomack"></iframe>`;
+        }
+        dEmbed.style.display = 'block';
+      } else {
+        dEmbed.dataset.src = '';
+        dEmbed.innerHTML = '';
+        dEmbed.style.display = 'none';
+      }
+    }
+    if (dLink) {
+      if (t.url) {
+        dLink.href = t.url;
+        dLink.textContent = `Listen on ${t.platform || 'Platform'} ↗`;
+        dLink.style.display = 'inline-flex';
+      } else {
+        dLink.style.display = 'none';
+      }
+    }
     $('drawerLyrics').textContent = t.lyrics;
     $('drawerShareBtn').onclick = () => shareTrack(t);
     $('drawerLicenseBtn').onclick = () => { closeDrawer(); openModal(`License inquiry: ${t.title}`); };
@@ -390,6 +445,44 @@
       navigator.mediaSession.setActionHandler('nexttrack', next);
     } catch {}
   }
+
+  // ---- In-App Audiomack Stream Embed ----
+  function updateInlineEmbed(t) {
+    let wrap = $('inAppStreamCard');
+    if (!wrap) {
+      const anchor = $('trackList');
+      if (!anchor || !anchor.parentNode) return;
+      wrap = document.createElement('div');
+      wrap.id = 'inAppStreamCard';
+      wrap.className = 'in-app-stream-card';
+      wrap.innerHTML = `<div class="in-app-stream-head"><span id="inAppStreamLabel">Stream In App</span><a id="inAppStreamExt" target="_blank" rel="noopener noreferrer">Open ↗</a></div><div id="inAppStreamBody"></div>`;
+      anchor.parentNode.insertBefore(wrap, anchor);
+    }
+    const label = $('inAppStreamLabel');
+    const ext = $('inAppStreamExt');
+    const body = $('inAppStreamBody');
+    if (!t) return;
+    if (t.embedUrl) {
+      label.textContent = `Now Streaming · ${t.title} (${t.platform})`;
+      ext.href = t.url || '#';
+      ext.textContent = `Open on ${t.platform} ↗`;
+      ext.style.display = 'inline';
+      if (body.dataset.src !== t.embedUrl) {
+        body.dataset.src = t.embedUrl;
+        body.innerHTML = `<iframe src="${t.embedUrl}" scrolling="no" width="100%" height="252" frameborder="0" allow="autoplay; encrypted-media" loading="lazy" title="${t.title} on Audiomack"></iframe>`;
+      }
+      wrap.style.display = 'block';
+    } else {
+      label.textContent = `${t.title} · External Release (${t.platform})`;
+      ext.href = t.url || '#';
+      ext.textContent = `Listen on ${t.platform} ↗`;
+      ext.style.display = 'inline';
+      body.dataset.src = '';
+      body.innerHTML = `<p class="in-app-stream-note">This release plays via ${t.platform} (no public embed player). Click <strong>Listen on ${t.platform} ↗</strong> or pick any Audiomack track below to stream directly inside the app.</p>`;
+      wrap.style.display = 'block';
+    }
+  }
+
   function syncUI() {
     const t = TRACKS[currentIndex];
     const liked = getLikes().has(t.id);
@@ -397,6 +490,7 @@
     $('playerTitle').textContent = $('fsTitle').textContent = t.title;
     $('playerArtist').textContent = t.artist;
     $('fsArtist').textContent = `${t.artist} · ${t.bpm}`;
+    updateInlineEmbed(t);
     $('restorePill').textContent = `▲ ${t.title}`;
     $('playerPlay').innerHTML = $('fsPlayBtn').innerHTML = isPlaying ? PAUSE_SVG : PLAY_SVG;
     $('playerLikeBtn').classList.toggle('active', liked);
@@ -550,7 +644,11 @@
       nb.addEventListener('click', (e) => { e.stopPropagation(); openDrawer(t); });
       const sb = document.createElement('button'); sb.type = 'button'; sb.className = 'icon-btn'; sb.innerHTML = SHARE_SVG;
       sb.addEventListener('click', (e) => { e.stopPropagation(); shareTrack(t); });
-      f.append(lb, nb, sb);
+      const eb = document.createElement('a'); eb.className = 'icon-btn ext-link-btn';
+      eb.href = t.url || '#'; eb.target = '_blank'; eb.rel = 'noopener noreferrer';
+      eb.title = `Open on ${t.platform || 'Platform'}`; eb.textContent = '↗';
+      eb.addEventListener('click', (e) => e.stopPropagation());
+      f.append(lb, nb, sb, eb);
       card.append(box, h, m, f);
       card.addEventListener('click', () => playAt(idx, true));
       ag.appendChild(card);
@@ -570,7 +668,11 @@
       lb.addEventListener('click', (e) => { e.stopPropagation(); toggleLike(t.id); });
       const nb = document.createElement('button'); nb.type = 'button'; nb.className = 'icon-btn'; nb.innerHTML = NOTES_SVG;
       nb.addEventListener('click', (e) => { e.stopPropagation(); openDrawer(t); });
-      acts.append(lb, nb);
+      const eb = document.createElement('a'); eb.className = 'icon-btn ext-link-btn';
+      eb.href = t.url || '#'; eb.target = '_blank'; eb.rel = 'noopener noreferrer';
+      eb.title = `Open on ${t.platform || 'Platform'}`; eb.textContent = '↗';
+      eb.addEventListener('click', (e) => e.stopPropagation());
+      acts.append(lb, nb, eb);
       const dur = document.createElement('div'); dur.className = 'track-dur'; dur.textContent = t.duration;
       r.append(im, meta, tag, acts, dur);
       r.addEventListener('click', () => playAt(idx, true));
@@ -680,7 +782,7 @@
 
   // PWA Service Worker + Install Prompt
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=19').catch(() => {}));
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=21').catch(() => {}));
   }
   let deferredPrompt = null;
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; $('installAppBtn').hidden = false; });
