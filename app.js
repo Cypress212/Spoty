@@ -791,7 +791,7 @@
 
   // PWA Service Worker + Install Prompt
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=23').catch(() => {}));
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=26').catch(() => {}));
   }
   let deferredPrompt = null;
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; $('installAppBtn').hidden = false; });
@@ -867,6 +867,53 @@
     sh.classList.add('open');
     sh.setAttribute('aria-hidden', 'false');
     syncAppleDock(TRACKS[currentIndex]);
+
+  // ---- v26: Simple Apple Volume Slider (synced mini + full sheet) ----
+  (function initAppleVolume() {
+    const range = $('appleVolRange');
+    const pct = $('appleVolPct');
+    const muteBtn = $('appleVolMute');
+    const mRange = $('appleMiniRange');
+    const mMute = $('appleMiniMute');
+    if (!range || !pct || !muteBtn) return;
+
+    let vol = 80;
+    try {
+      const saved = parseInt(localStorage.getItem('cs_volume'), 10);
+      if (!Number.isNaN(saved)) vol = Math.max(0, Math.min(100, saved));
+    } catch (_) {}
+    let lastNonZero = vol > 0 ? vol : 80;
+
+    function applyVolume(v, save = true) {
+      vol = Math.max(0, Math.min(100, Math.round(v)));
+      if (vol > 0) lastNonZero = vol;
+      const icon = vol === 0 ? '🔇' : vol < 45 ? '🔉' : '🔊';
+      range.value = String(vol);
+      pct.textContent = `${vol}%`;
+      muteBtn.textContent = icon;
+      if (mRange) mRange.value = String(vol);
+      if (mMute) mMute.textContent = icon;
+      if (audio) {
+        audio.volume = vol / 100;
+        audio.muted = vol === 0;
+      }
+      if (save) {
+        try { localStorage.setItem('cs_volume', String(vol)); } catch (_) {}
+      }
+    }
+
+    applyVolume(vol, false);
+    range.addEventListener('input', () => applyVolume(Number(range.value)));
+    muteBtn.addEventListener('click', () => applyVolume(vol === 0 ? lastNonZero : 0));
+    if (mRange) {
+      mRange.addEventListener('click', (e) => e.stopPropagation());
+      mRange.addEventListener('input', (e) => { e.stopPropagation(); applyVolume(Number(mRange.value)); });
+    }
+    if (mMute) {
+      mMute.addEventListener('click', (e) => { e.stopPropagation(); applyVolume(vol === 0 ? lastNonZero : 0); });
+    }
+  })();
+
     if (typeof pushOverlay === 'function') pushOverlay('appleSheet');
   }
   function closeAppleSheet() {

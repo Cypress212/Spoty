@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="kmap.css?v=23">
+  <link rel="stylesheet" href="kmap.css?v=26">
   <link rel="canonical" href="https://cypress212.github.io/Spoty/">
   <script type="application/ld+json">
   {
@@ -344,7 +344,7 @@
 
   <audio id="audioEngine" crossorigin="anonymous" preload="metadata"></audio>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=23" defer></script>
+  <script src="app.js?v=26" defer></script>
 
   <!-- Apple Music Floating Mini-Player Dock -->
   <div class="apple-mini-dock" id="appleMiniDock" role="region" aria-label="Now Playing">
@@ -358,6 +358,10 @@
     <div class="apple-mini-acts">
       <button class="apple-mini-btn" id="appleMiniPrev" type="button" aria-label="Previous track">‹</button>
       <button class="apple-mini-btn apple-mini-play" id="appleMiniExpand" type="button" aria-label="Stream or expand player">▶</button>
+      <div class="apple-mini-vol" title="Volume">
+        <button class="apple-vol-mute apple-mini-mute" id="appleMiniMute" type="button" aria-label="Mute or unmute">🔊</button>
+        <input class="apple-vol-range apple-mini-range" id="appleMiniRange" type="range" min="0" max="100" value="80" aria-label="Volume">
+      </div>
       <button class="apple-mini-btn" id="appleMiniNext" type="button" aria-label="Next track">›</button>
     </div>
   </div>
@@ -384,6 +388,13 @@
         <button class="apple-sheet-ctrl" id="appleSheetPrev" type="button" aria-label="Previous">⏮</button>
         <a class="btn apple-sheet-ext" id="appleSheetExt" target="_blank" rel="noopener noreferrer">Open ↗</a>
         <button class="apple-sheet-ctrl" id="appleSheetNext" type="button" aria-label="Next">⏭</button>
+      </div>
+      <div class="apple-vol-row" aria-label="Volume control">
+        <div class="apple-vol-slider-wrap">
+          <button class="apple-vol-mute" id="appleVolMute" type="button" aria-label="Mute or unmute">🔊</button>
+          <input class="apple-vol-range" id="appleVolRange" type="range" min="0" max="100" value="80" aria-label="Volume level">
+          <span class="apple-vol-pct" id="appleVolPct">80%</span>
+        </div>
       </div>
       <div class="apple-sheet-footer">
         <button class="apple-pill-btn" id="appleSheetNotes" type="button">Lyrics &amp; Notes</button>

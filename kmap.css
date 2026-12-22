@@ -1116,3 +1116,120 @@ body { padding-bottom: calc(156px + env(safe-area-inset-bottom, 0px)) !important
   cursor: pointer;
 }
 .apple-pill-btn:hover { background: rgba(255,255,255,0.16); }
+
+/* v24: Rotary Volume Knob & Apple Slider */
+.apple-vol-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.apple-vol-knob {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.22);
+  background: radial-gradient(circle at 32% 28%, #3a3a40, #161619 72%);
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.18), 0 6px 16px rgba(0,0,0,0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: ns-resize;
+  touch-action: none;
+  padding: 0;
+}
+.apple-vol-dial {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  transform: rotate(81deg);
+  transition: transform 0.06s linear;
+}
+.apple-vol-dot {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 999px;
+  background: var(--accent, #fa2d48);
+  box-shadow: 0 0 8px var(--accent, #fa2d48);
+}
+.apple-vol-slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+.apple-vol-mute {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 4px;
+  flex-shrink: 0;
+}
+.apple-vol-range {
+  flex: 1;
+  min-width: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.24);
+  outline: none;
+}
+.apple-vol-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+  cursor: pointer;
+}
+.apple-vol-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+  cursor: pointer;
+}
+.apple-vol-pct {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(235,235,245,0.78);
+  width: 34px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+/* v26: Clean simple Apple-style volume slider */
+.apple-mini-vol {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding-left: 6px;
+  margin-left: 4px;
+  border-left: 1px solid rgba(255,255,255,0.12);
+}
+@media (min-width: 640px) {
+  .apple-mini-vol { display: inline-flex; }
+}
+.apple-mini-mute { font-size: 0.92rem; padding: 2px; }
+.apple-mini-range { width: 76px; height: 4px; }
+.apple-mini-range::-webkit-slider-thumb { width: 12px; height: 12px; }
+.apple-mini-range::-moz-range-thumb { width: 12px; height: 12px; }
+.apple-vol-row { gap: 10px; padding: 10px 14px; }
