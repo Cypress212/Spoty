@@ -141,7 +141,7 @@
   const waveSeed = TRACKS.map((_, i) => Array.from({ length: 56 }, (_, j) => 0.24 + 0.72 * Math.abs(Math.sin((j + i * 4) * 0.33) * Math.cos(j * 0.16 + i))));
 
   let currentIndex = 0, isPlaying = false, isShuffle = false, isRepeat = false;
-  let autoPlayNext = (lsGet('cs_autoplay', true) !== false);
+  let autoPlayNext = true; try { autoPlayNext = localStorage.getItem('cs_autoplay') !== 'false'; } catch (_) {}
   let usingSim = false, simElapsed = 0, simTimer = null;
   let musicFilter = 'all', archiveShown = 8, archiveQuery = '', selectedRate = RATES[0];
   let fullOpen = false, handlingPop = false;
@@ -792,7 +792,7 @@
 
   // PWA Service Worker + Install Prompt
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=27').catch(() => {}));
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=28').catch(() => {}));
   }
   let deferredPrompt = null;
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; $('installAppBtn').hidden = false; });
@@ -842,7 +842,7 @@
     $('appleSheetTitle').textContent = t.title;
     $('appleSheetArtist').textContent = `${t.artist} · ${t.platform || t.year}`;
     $('appleSheetBg').style.backgroundImage = `url("${t.art}")`;
-    $('appleSheetLike').classList.toggle('active', likes.has(t.id));
+    $('appleSheetLike').classList.toggle('active', typeof getLikes === 'function' ? getLikes().has(t.id) : false);
 
     const ext = $('appleSheetExt');
     ext.href = t.url || '#';
